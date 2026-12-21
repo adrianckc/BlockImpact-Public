@@ -1,0 +1,186 @@
+{
+  "case_id": "IOC-722",
+  "profile": "qradar",
+  "as_of": "2026-12-12T00:00:00Z",
+  "coverage_start": "2026-12-01T00:00:00Z",
+  "coverage_end": "2026-12-12T00:00:00Z",
+  "complete": true,
+  "lookback_days": 7,
+  "review_days": 0,
+  "freshness_days": 14,
+  "indicator": {
+    "kind": "ip",
+    "value": "198.51.100.4",
+    "subdomains": false,
+    "issued": "2026-12-08T00:00:00Z",
+    "expires": "2026-12-15T00:00:00Z",
+    "confidence": "high"
+  },
+  "endpoints": [
+    {
+      "id": "ERP-01",
+      "owner": "Payments",
+      "critical": true
+    },
+    {
+      "id": "ERP-02",
+      "owner": "Payments",
+      "critical": true
+    },
+    {
+      "id": "WK-03",
+      "owner": "Support",
+      "critical": false
+    },
+    {
+      "id": "WK-04",
+      "owner": "Design",
+      "critical": false
+    },
+    {
+      "id": "WK-05",
+      "owner": "Support",
+      "critical": false
+    }
+  ],
+  "applications": [
+    {
+      "id": "Invoices",
+      "owner": "Finance",
+      "critical": true
+    },
+    {
+      "id": "Helpdesk",
+      "owner": "Service",
+      "critical": false
+    },
+    {
+      "id": "Media",
+      "owner": "Design",
+      "critical": false
+    },
+    {
+      "id": "Calendar",
+      "owner": "People",
+      "critical": false
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EX-1",
+      "kind": "domain",
+      "value": "invoice.vendor.example",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-14T00:00:00Z"
+    },
+    {
+      "id": "EX-2",
+      "kind": "network",
+      "value": "198.51.100.0/24",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-20T00:00:00Z"
+    }
+  ],
+  "connections": [
+    {
+      "id": "C1",
+      "time": "2026-12-04T10:00:00Z",
+      "endpoint": "WK-03",
+      "app": "Helpdesk",
+      "domain": "media.other.example",
+      "count": 7,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C2",
+      "time": "2026-12-05T10:00:00Z",
+      "endpoint": "ERP-01",
+      "app": "Invoices",
+      "domain": "invoice.vendor.example",
+      "count": 18,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C3",
+      "time": "2026-12-06T10:00:00Z",
+      "endpoint": "ERP-02",
+      "app": "Invoices",
+      "domain": "invoice.vendor.example",
+      "count": 25,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C4",
+      "time": "2026-12-07T10:00:00Z",
+      "endpoint": "WK-03",
+      "app": "Helpdesk",
+      "domain": "help.other.example",
+      "count": 5,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C5",
+      "time": "2026-12-07T10:00:00Z",
+      "endpoint": "WK-04",
+      "app": "Media",
+      "domain": "media.other.example",
+      "count": 29,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C6",
+      "time": "2026-12-08T10:00:00Z",
+      "endpoint": "WK-05",
+      "app": "Calendar",
+      "domain": "sync.other.example",
+      "count": 13,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C7",
+      "time": "2026-12-09T10:00:00Z",
+      "endpoint": "ERP-01",
+      "app": "Invoices",
+      "domain": "invoice.vendor.example",
+      "count": 14,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C8",
+      "time": "2026-12-10T10:00:00Z",
+      "endpoint": "WK-03",
+      "app": "Helpdesk",
+      "domain": "help.other.example",
+      "count": 5,
+      "result": "denied",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C9",
+      "time": "2026-12-11T10:00:00Z",
+      "endpoint": "WK-04",
+      "app": "Media",
+      "domain": "media.other.example",
+      "count": 8,
+      "result": "allowed",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "C10",
+      "time": "2026-12-11T10:00:00Z",
+      "endpoint": "WK-05",
+      "app": "Calendar",
+      "domain": "sync.other.example",
+      "count": 4,
+      "result": "allowed",
+      "ip": "198.51.100.4"
+    }
+  ]
+}
