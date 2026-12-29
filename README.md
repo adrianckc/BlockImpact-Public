@@ -29,6 +29,8 @@ Review a proposed IP or domain against historical connection counts, service own
 
 ## Eight-tool SOC workflow
 
+**Optional AI-agent integration:** [SOC MCP Hub v1.0.0 setup](https://github.com/adrianckc/ClosureLens-Public/blob/soc-mcp-v1.0.0/soc_mcp/README.md) provides eight read-only tools for pinned standalone ExposureLedger, BlockImpact, SightImpact and QueueTwin synthetic demonstrations via local stdio. This separate capability does not change the application, connect to live systems or authorize operational actions.
+
 Compare a domain from confirmed ExposureLedger deliveries with historical traffic and exceptions. Supply its validity period and confidence before changing the target. Pass a service-owner check to ShiftTrace only after review. No rule is deployed.
 
 Open **SOC workflow · Export this stage**. Check the parent investigation ID, tenant and subject. Confirm and download the stage. In [ClosureLens](https://github.com/adrianckc/ClosureLens-Public/blob/main/EIGHT_TOOLS.md), open [Analyses → Link files](http://127.0.0.1:8766/workflow), preview and apply. **Reports → Analysis files → Case** returns a native input you can reopen here. English and Hong Kong Traditional Chinese reports work with AI off.
