@@ -5,7 +5,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
 header b{font-size:22px;letter-spacing:-.5px}header span,footer{font-size:13px;color:#475c70}
 .label{color:#006963;font-weight:700;font-size:13px;letter-spacing:1.5px;margin:22px 0 5px}
 h1{font-size:32px;line-height:1.16;letter-spacing:-.7px;margin:0 0 17px;text-wrap:balance}h2{margin:20px 0 9px;font-size:19px;color:#114661;break-after:avoid}
-.lead{font-size:18px;text-wrap:pretty;margin:0 0 24px}
+.lead{overflow-wrap:anywhere;font-size:18px;text-wrap:pretty;margin:0 0 24px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#12344a;color:#fff;border-radius:6px;padding:18px 0;margin:20px 0 27px}
 .metrics div{padding:0 14px;font-size:14px;overflow-wrap:anywhere;border-left:1px solid #446172}
 .metrics div:first-child{border-left:0}
@@ -17,10 +17,31 @@ footer{margin-top:21px;border-top:1px solid #cfdae0;padding-top:10px;break-insid
 th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f1f6f8}
 @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{padding:0;margin:0;break-after:page}article:last-child{break-after:auto}}
 @media print{th,td{padding:3px 8px}article:has(table) h2{margin:12px 0 4px;font-size:18px}article:has(table) footer{margin-top:14px}}
-@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}.metrics{grid-template-columns:1fr 1fr;gap:14px 0}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
+@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
 
 @media screen{
   table{font-variant-numeric:tabular-nums}
   th,td{overflow-wrap:normal}
   tr:has(>:nth-child(4))>:nth-child(2){text-align:right;padding-right:1rem}
+}
+
+@media screen{
+  /* Give the whole value a new row before breaking up its digits. */
+  .metrics{display:flex;flex-wrap:wrap;row-gap:14px;container-type:inline-size}
+  .metrics div{flex:1 0 max-content;min-width:min(100%,max(25%,10em));max-width:100%}
+  .metrics b{white-space:nowrap;overflow-x:auto;font-variant-numeric:tabular-nums}
+  h1{overflow-wrap:anywhere}
+}
+@media screen and (max-width:680px){
+  .metrics div{min-width:min(100%,max(50%,10em))}
+}
+@media screen{
+  /* Condense the digits only when large text leaves less than 13 em for the whole row. */
+  @container (width < 13em){
+    .metrics div{padding-inline:10px}
+    .metrics b{font-family:"Arial Narrow","Roboto Condensed",Consolas,monospace}
+  }
+}
+@media screen and (max-width:360px){
+  h1:lang(en){letter-spacing:-.04em}
 }

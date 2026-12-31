@@ -5,6 +5,12 @@
 **BlockImpact shows which systems could be affected by blocking a domain or IP address.**<br>
 列出封鎖網域或 IP 地址後可能受影響的系統。
 
+Three days later, the exception has expired. Is it safe to block the domain?
+
+**[Try online](https://adrianchoy.xyz/blockimpact#try-case)** · [Sample report (ZIP)](https://adrianchoy.xyz/assets/BlockImpact-zh-HK.zip)
+
+The ZIP contains a separate scenario in Traditional Chinese. Unzip it and open the HTML in a browser.
+
 **Offline simulation · 離線模擬**　IBM QRadar · Microsoft Sentinel · Splunk · Elastic<br>
 Synthetic exports only. No live SIEM connection or model is required.
 
