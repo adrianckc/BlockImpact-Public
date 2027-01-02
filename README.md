@@ -1,4 +1,4 @@
-# BlockImpact · v1.0
+# BlockImpact · v1.0.0
 
 [繁體中文](README.zh-HK.md) · [Technical guide](docs/TECHNICAL.md) · [All eight tools](https://github.com/adrianckc/SOC-Investigation-Portfolio) · [License](LICENSE)
 
